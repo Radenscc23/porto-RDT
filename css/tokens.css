@@ -1,0 +1,61 @@
+/* Design tokens — diambil dari DESIGN-spotify.md
+   Ubah nilai di sini, seluruh situs ikut berubah. */
+:root {
+  /* Warna permukaan (gelap → sedikit terang) */
+  --bg-base: #121212;
+  --bg-surface: #181818;
+  --bg-elevated: #1f1f1f;
+  --bg-card-hover: #252525;
+
+  /* Teks */
+  --text-base: #ffffff;
+  --text-muted: #b3b3b3;
+  --text-subtle: #cbcbcb;
+
+  /* Aksen — hanya untuk aksi/status aktif, jangan dekorasi */
+  --accent: #1ed760;
+  --accent-border: #1db954;
+
+  /* Semantik */
+  --negative: #f3727f;
+  --warning: #ffa42b;
+  --info: #539df5;
+
+  /* Border */
+  --border: #4d4d4d;
+  --border-light: #7c7c7c;
+
+  /* Tipografi — font gratis pengganti SpotifyMixUI */
+  --font: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-micro: 0.625rem;  /* 10px */
+  --fs-small: 0.75rem;   /* 12px */
+  --fs-caption: 0.875rem;/* 14px */
+  --fs-body: 1rem;       /* 16px */
+  --fs-heading: 1.125rem;/* 18px */
+  --fs-title: 1.5rem;    /* 24px */
+  --fs-hero: 4rem;       /* khusus nama di hero */
+
+  /* Spasi (basis 8px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  /* Shadow */
+  --shadow-card: rgba(0, 0, 0, 0.3) 0px 8px 8px;
+  --shadow-dialog: rgba(0, 0, 0, 0.5) 0px 8px 24px;
+  --shadow-inset: rgb(18, 18, 18) 0px 1px 0px, rgb(124, 124, 124) 0px 0px 0px 1px inset;
+
+  /* Layout */
+  --sidebar-w: 280px;
+  --player-h: 72px;
+}
