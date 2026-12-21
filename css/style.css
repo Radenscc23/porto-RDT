@@ -7,7 +7,8 @@ body {
   font-family: var(--font);
   font-size: var(--fs-body);
   color: var(--text-base);
-  background: #000;
+  background: var(--bg-app);
+  transition: background-color 0.25s, color 0.25s;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -96,6 +97,81 @@ img { display: block; max-width: 100%; }
   min-height: 0;
 }
 
+/* Transisi halus saat ganti tema */
+.main, .panel, .player, .card, .skill, .about, .contact__icon, .library__tile {
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* ===== Top bar: tombol bahasa & tema =====
+   Menempel di atas area utama, mengambang di atas hero seperti di Spotify */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  height: 64px;
+  margin-bottom: -64px;   /* hero tetap mulai dari paling atas */
+  padding: 0 var(--space-4);
+  pointer-events: none;   /* area kosong top bar tidak menghalangi klik */
+}
+
+.topbar > * { pointer-events: auto; }
+
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--overlay);
+  backdrop-filter: blur(8px);
+}
+
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: 700 var(--fs-small) / 1 var(--font);
+  letter-spacing: 1px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.lang-switch button:hover { color: var(--text-base); }
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--text-base);
+  color: var(--bg-base);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-circle);
+  background: var(--overlay);
+  backdrop-filter: blur(8px);
+  color: var(--text-base);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.icon-btn:hover { transform: scale(1.06); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* Mode gelap menampilkan matahari (klik → terang), mode terang menampilkan bulan */
+.icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+.lang-switch button:focus-visible,
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .section { padding: var(--space-5); }
 
 .section__title {
@@ -107,7 +183,7 @@ img { display: block; max-width: 100%; }
 /* ===== Hero (gaya header artis) ===== */
 .hero {
   /* Gradien dari abu terang (warna latar foto) memudar ke hitam */
-  background: linear-gradient(180deg, #5a5a5a 0%, #2a2a2a 55%, var(--bg-base) 100%);
+  background: linear-gradient(180deg, var(--hero-from) 0%, var(--hero-mid) 55%, var(--bg-base) 100%);
   padding: var(--space-6) var(--space-5) var(--space-5);
 }
 
@@ -220,7 +296,7 @@ img { display: block; max-width: 100%; }
   height: 48px;
   border-radius: var(--radius-circle);
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   box-shadow: var(--shadow-dialog);
   opacity: 0;
   transform: translateY(8px);
@@ -291,7 +367,7 @@ img { display: block; max-width: 100%; }
   height: 48px;
   flex-shrink: 0;
   border-radius: var(--radius-sm);
-  background: #282828;
+  background: var(--bg-tile);
   color: var(--text-muted);
   font-size: var(--fs-caption);
   font-weight: 700;
@@ -313,7 +389,7 @@ img { display: block; max-width: 100%; }
 .about {
   padding: var(--space-6);
   border-radius: var(--radius-card);
-  background: linear-gradient(135deg, #2a2a2a, var(--bg-surface));
+  background: linear-gradient(135deg, var(--about-from), var(--bg-surface));
   box-shadow: var(--shadow-card);
 }
 
@@ -346,14 +422,14 @@ img { display: block; max-width: 100%; }
 .tracklist__head,
 .track__row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) 96px 24px;
+  grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) 112px 24px;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-2) var(--space-4);
 }
 
 .tracklist__head {
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--divider);
   margin-bottom: var(--space-2);
   color: var(--text-muted);
   font-size: var(--fs-caption);
@@ -370,7 +446,7 @@ img { display: block; max-width: 100%; }
 }
 
 .track__row::-webkit-details-marker { display: none; }
-.track__row:hover { background: #2a2a2a; }
+.track__row:hover { background: var(--bg-hover); }
 
 .track__num {
   color: var(--text-muted);
@@ -379,7 +455,7 @@ img { display: block; max-width: 100%; }
 }
 
 .track[open] .track__num,
-.track[open] .track__title { color: var(--accent); }
+.track[open] .track__title { color: var(--accent-text); }
 
 .track__main {
   display: flex;
@@ -499,7 +575,7 @@ img { display: block; max-width: 100%; }
   height: 112px;
   margin-bottom: var(--space-4);
   border-radius: var(--radius-circle);
-  background: #282828;
+  background: var(--bg-tile);
   box-shadow: var(--shadow-card);
   transition: transform 0.2s;
 }
@@ -521,7 +597,7 @@ img { display: block; max-width: 100%; }
 .footer-note {
   margin-top: var(--space-6);
   padding-top: var(--space-4);
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid var(--divider);
   font-size: var(--fs-small);
   color: var(--text-muted);
 }
@@ -566,7 +642,7 @@ img { display: block; max-width: 100%; }
 
 .btn:hover { transform: scale(1.04); }
 
-.btn--primary { background: var(--accent); color: #000; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--dark { background: var(--bg-elevated); color: var(--text-base); }
 .btn--outline {
   background: transparent;
@@ -595,7 +671,9 @@ img { display: block; max-width: 100%; }
     gap: 0;
   }
   .main { border-radius: 0; }
-  .hero { padding: var(--space-5) var(--space-4); }
+  /* Ruang atas ekstra supaya foto tidak tertutup tombol bahasa/tema */
+  .hero { padding: 72px var(--space-4) var(--space-5); }
+  .topbar { padding: 0 var(--space-3); }
   .hero__header { flex-direction: column; align-items: center; text-align: center; }
   .hero__photo { width: 168px; height: 168px; }
   .hero__eyebrow { justify-content: center; }

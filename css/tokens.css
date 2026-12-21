@@ -55,7 +55,52 @@
   --shadow-dialog: rgba(0, 0, 0, 0.5) 0px 8px 24px;
   --shadow-inset: rgb(18, 18, 18) 0px 1px 0px, rgb(124, 124, 124) 0px 0px 0px 1px inset;
 
+  /* Warna tambahan yang berganti sesuai tema */
+  --bg-app: #000000;          /* latar di belakang panel */
+  --bg-tile: #282828;         /* kotak ikon (library, kontak) */
+  --bg-hover: #2a2a2a;        /* hover baris tracklist */
+  --divider: #2a2a2a;         /* garis pemisah */
+  --hero-from: #5a5a5a;       /* gradien hero */
+  --hero-mid: #2a2a2a;
+  --about-from: #2a2a2a;      /* gradien kartu About */
+  --accent-text: #1ed760;     /* hijau untuk TEKS (beda di mode terang) */
+  --on-accent: #000000;       /* teks di atas tombol hijau */
+  --overlay: rgba(0, 0, 0, 0.55); /* latar tombol di top bar */
+
   /* Layout */
   --sidebar-w: 280px;
   --player-h: 72px;
+}
+
+/* ===== Mode terang =====
+   Aktif saat <html data-theme="light">. Hanya warna yang berubah. */
+[data-theme="light"] {
+  --bg-app: #e8e8e8;
+  --bg-base: #ffffff;
+  --bg-surface: #f6f6f6;
+  --bg-elevated: #f0f0f0;
+  --bg-card-hover: #ebebeb;
+  --bg-tile: #e8e8e8;
+  --bg-hover: #f0f0f0;
+  --divider: #e2e2e2;
+
+  --text-base: #121212;
+  --text-muted: #6a6a6a;
+  --text-subtle: #3d3d3d;
+
+  /* Hijau Spotify terlalu pucat sebagai teks di atas putih,
+     jadi teks memakai hijau yang lebih gelap. Tombol tetap hijau terang. */
+  --accent-text: #0f7a35;
+
+  --border: #cfcfcf;
+  --border-light: #8f8f8f;
+
+  --hero-from: #cfcfcf;
+  --hero-mid: #ececec;
+  --about-from: #ececec;
+  --overlay: rgba(255, 255, 255, 0.8);
+
+  /* Bayangan lebih tipis: di latar terang, bayangan tebal terlihat kotor */
+  --shadow-card: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+  --shadow-dialog: rgba(0, 0, 0, 0.18) 0px 8px 24px;
 }

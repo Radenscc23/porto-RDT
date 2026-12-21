@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio — Raden Dhaneswara Timur</title>
+
+  <!-- Terapkan tema tersimpan SEBELUM halaman tampil, supaya tidak berkedip -->
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; }
+    catch (e) { document.documentElement.dataset.theme = "dark"; }
+  </script>
 
   <!-- Ikon tab browser & ikon saat disimpan ke layar utama HP -->
   <link rel="icon" type="image/png" href="images/favicon.png">
@@ -15,13 +21,16 @@
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <!-- Catatan bahasa: teks Inggris ada di sini. Elemen dengan data-i18n="..."
+       punya terjemahan Indonesia di js/main.js dengan kunci yang sama. -->
   <div class="app">
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
-      <nav class="panel" aria-label="Navigasi utama">
+      <nav class="panel" aria-label="Main navigation">
         <a href="#home" class="brand">
           <span class="brand__dot"></span>
           <span class="brand__text">Raden D. Timur</span>
@@ -30,61 +39,79 @@
           <li>
             <a href="#home" class="nav__link is-active">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>
-              <span class="nav__text">Home</span>
+              <span class="nav__text" data-i18n="nav.home">Home</span>
             </a>
           </li>
           <li>
             <a href="#projects" class="nav__link">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>
-              <span class="nav__text">Projects</span>
+              <span class="nav__text" data-i18n="nav.projects">Projects</span>
             </a>
           </li>
           <li>
             <a href="#about" class="nav__link">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg>
-              <span class="nav__text">About</span>
+              <span class="nav__text" data-i18n="nav.about">About</span>
             </a>
           </li>
           <li>
             <a href="#contact" class="nav__link">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7z"/></svg>
-              <span class="nav__text">Contact</span>
+              <span class="nav__text" data-i18n="nav.contact">Contact</span>
             </a>
           </li>
         </ul>
       </nav>
 
       <div class="panel panel--grow">
-        <p class="panel__title">What I Do</p>
+        <p class="panel__title" data-i18n="side.title">What I Do</p>
         <ul class="library">
-          <li class="library__item"><span class="library__tile">01</span><span><span class="library__name">Project Planning &amp; Delivery</span><span class="library__meta">Core skill</span></span></li>
-          <li class="library__item"><span class="library__tile">02</span><span><span class="library__name">Stakeholder Management</span><span class="library__meta">Core skill</span></span></li>
-          <li class="library__item"><span class="library__tile">03</span><span><span class="library__name">Agile &amp; Scrum</span><span class="library__meta">Core skill</span></span></li>
-          <li class="library__item"><span class="library__tile">04</span><span><span class="library__name">Risk &amp; Issue Management</span><span class="library__meta">Core skill</span></span></li>
-          <li class="library__item"><span class="library__tile">05</span><span><span class="library__name">Team &amp; Resource Coordination</span><span class="library__meta">Core skill</span></span></li>
-          <li class="library__item"><span class="library__tile">06</span><span><span class="library__name">Product &amp; Business Alignment</span><span class="library__meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">01</span><span><span class="library__name" data-i18n="lib.1">Project Planning &amp; Delivery</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">02</span><span><span class="library__name" data-i18n="lib.2">Stakeholder Management</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">03</span><span><span class="library__name" data-i18n="lib.3">Agile &amp; Scrum</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">04</span><span><span class="library__name" data-i18n="lib.4">Risk &amp; Issue Management</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">05</span><span><span class="library__name" data-i18n="lib.5">Team &amp; Resource Coordination</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
+          <li class="library__item"><span class="library__tile">06</span><span><span class="library__name" data-i18n="lib.6">Product &amp; Business Alignment</span><span class="library__meta" data-i18n="lib.meta">Core skill</span></span></li>
         </ul>
       </div>
     </aside>
 
     <!-- ===== MAIN ===== -->
     <main class="main">
+      <!-- ===== TOP BAR: bahasa & tema ===== -->
+      <div class="topbar">
+        <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode">
+          <!-- Matahari: tampil di mode gelap -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <!-- Bulan: tampil di mode terang -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/>
+          </svg>
+        </button>
+      </div>
+
       <!-- ===== HERO (gaya header artis) ===== -->
       <section id="home" class="hero">
         <div class="hero__header">
           <img class="hero__photo" src="images/profile.png"
-               alt="Foto Raden Dhaneswara Timur" width="232" height="232">
+               alt="Raden Dhaneswara Timur" width="232" height="232">
           <div class="hero__info">
             <p class="hero__eyebrow">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <circle cx="12" cy="12" r="11" fill="#539df5"/>
                 <path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              Portfolio
+              <span data-i18n="hero.eyebrow">Portfolio</span>
             </p>
             <h1 class="hero__name">Raden Dhaneswara Timur</h1>
-            <!-- Ganti dengan peran dan info singkatmu -->
-            <p class="hero__meta">Product Manager at Sagara Technology &middot; Jakarta, Indonesia</p>
+            <p class="hero__meta" data-i18n="hero.meta">Product Manager at Sagara Technology &middot; Jakarta, Indonesia</p>
           </div>
         </div>
 
@@ -94,16 +121,16 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
               <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>
             </svg>
-            Chat via WhatsApp
+            <span data-i18n="hero.cta">Chat via WhatsApp</span>
           </a>
-          <a href="#projects" class="btn btn--outline btn--lg">Lihat Proyek</a>
+          <a href="#projects" class="btn btn--outline btn--lg" data-i18n="hero.view">View Projects</a>
         </div>
       </section>
 
 
       <section id="projects" class="section">
-        <h2 class="section__title">Selected Projects</h2>
-        <p class="section__subtitle">
+        <h2 class="section__title" data-i18n="proj.title">Selected Projects</h2>
+        <p class="section__subtitle" data-i18n="proj.sub">
           A collection of products, AI experiments, and digital solutions
           I've built and delivered.
         </p>
@@ -114,7 +141,7 @@
           <article class="card">
             <div class="card__media">
               <img class="card__art" src="images/projects/amoure.png" alt="Logo Amoure" loading="lazy">
-              <a href="https://github.com/Amoure-Fashion-Rent" 
+              <a href="https://github.com/Amoure-Fashion-Rent"
                 class="card__play"
                 target="_blank"
                 rel="noopener"
@@ -123,7 +150,7 @@
               </a>
             </div>
             <h3 class="card__title">AMOURE</h3>
-            <p class="card__desc">
+            <p class="card__desc" data-i18n="p1.desc">
               AI-powered retail application featuring intelligent
               product discovery. Ranked Top 10 with an 84.95/100
               jury score.
@@ -136,7 +163,7 @@
           <!-- 02 GENERATIVE AI -->
           <article class="card">
             <div class="card__media">
-              <img class="card__art card__art--render" src="images/projects/gen-ai.png" alt="Bunga kristal ungu hasil generative AI" loading="lazy">
+              <img class="card__art card__art--render" src="images/projects/gen-ai.png" alt="Purple crystal flower made with generative AI" loading="lazy">
               <a href="https://github.com/Radenscc23/Belajar-Fundamental-Generative-AI-by-Dicoding"
                 class="card__play"
                 target="_blank"
@@ -145,8 +172,8 @@
                 ↗
               </a>
             </div>
-            <h3 class="card__title">AI Image Generation & Editing</h3>
-            <p class="card__desc">
+            <h3 class="card__title" data-i18n="p2.title">AI Image Generation &amp; Editing</h3>
+            <p class="card__desc" data-i18n="p2.desc">
               Generative AI implementation covering text-to-image,
               image-to-image, inpainting, outpainting, and image refinement.
             </p>
@@ -158,7 +185,7 @@
           <!-- 03 MLOPS -->
           <article class="card">
             <div class="card__media">
-              <img class="card__art card__art--render" src="images/projects/mlops.png" alt="Ilustrasi kubus kaca yang terhubung" loading="lazy">
+              <img class="card__art card__art--render" src="images/projects/mlops.png" alt="Connected glass cubes illustration" loading="lazy">
               <a href="https://github.com/Radenscc23/Membangun-Sistem-Machine-Learning"
                 class="card__play"
                 target="_blank"
@@ -167,8 +194,8 @@
                 ↗
               </a>
             </div>
-            <h3 class="card__title">Laptop Price Prediction</h3>
-            <p class="card__desc">
+            <h3 class="card__title" data-i18n="p3.title">Laptop Price Prediction</h3>
+            <p class="card__desc" data-i18n="p3.desc">
               End-to-end MLOps pipeline using Random Forest,
               hyperparameter tuning, experiment tracking,
               model serving, and system monitoring.
@@ -191,7 +218,7 @@
               </a>
             </div>
             <h3 class="card__title">CirrhoCheck</h3>
-            <p class="card__desc">
+            <p class="card__desc" data-i18n="p4.desc">
               Healthcare platform for cirrhosis mortality risk
               assessment, developed through four sprints
               with full-stack implementation.
@@ -210,8 +237,8 @@
                 ↗
               </a>
             </div>
-            <h3 class="card__title">Sagara Technology Website Revamp</h3>
-            <p class="card__desc">
+            <h3 class="card__title" data-i18n="p5.title">Sagara Technology Website Revamp</h3>
+            <p class="card__desc" data-i18n="p5.desc">
               Led end-to-end website revamp from discovery
               to launch, improving information architecture
               and user experience with 100% completion.
@@ -231,13 +258,13 @@
               </a>
             </div>
             <h3 class="card__title">CEO Suite Workspace</h3>
-            <p class="card__desc">
+            <p class="card__desc" data-i18n="p6.desc">
               Led product delivery through web and mobile releases,
               coordinating five engineers and achieving
               100% client handover.
             </p>
             <p class="card__tags">
-              2025–2026 · Product Management · Agile · Scrum · Web & Mobile
+              2025–2026 · Product Management · Agile · Scrum · Web &amp; Mobile
             </p>
           </article>
 
@@ -251,7 +278,7 @@
               </a>
             </div>
             <h3 class="card__title">Top 100 C-Level Intelligence Index</h3>
-            <p class="card__desc">
+            <p class="card__desc" data-i18n="p7.desc">
               Concept plan and roadmap for a Katadata × Sagara index ranking
               Indonesia's top 100 finance executives across five weighted
               scoring domains, powered by an AI data pipeline.
@@ -270,8 +297,8 @@
                 ↗
               </a>
             </div>
-            <h3 class="card__title">C-Level Intelligence Index: Content</h3>
-            <p class="card__desc">
+            <h3 class="card__title" data-i18n="p8.title">C-Level Intelligence Index: Content</h3>
+            <p class="card__desc" data-i18n="p8.desc">
               Content production plan with Fremantle that turns the Top 100
               C-Level Intelligence Index rankings and executive profiles
               into engaging media content.
@@ -286,32 +313,32 @@
 
 
       <section id="about" class="section">
-        <h2 class="section__title">About</h2>
+        <h2 class="section__title" data-i18n="about.title">About</h2>
 
         <!-- ===== Kartu About (bio) ===== -->
         <div class="about">
-          <p class="about__lead">
+          <p class="about__lead" data-i18n="about.lead">
             I'm a data-driven Project Manager with 1 year of experience leading
             projects that turn ideas into impactful solutions.
           </p>
-          <p class="about__body">
+          <p class="about__body" data-i18n="about.body">
             I focus on product strategy, digital innovation, and AI-driven
             solutions. My approach bridges technology and business to turn ideas
             into products people can actually use.
           </p>
           <ul class="about__stats">
-            <li><strong>2 yrs</strong><span>Experience</span></li>
-            <li><strong>6</strong><span>Projects led</span></li>
+            <li><strong data-i18n="stat.years">2 yrs</strong><span data-i18n="stat.exp">Experience</span></li>
+            <li><strong>6</strong><span data-i18n="stat.led">Projects led</span></li>
             <li><strong>Top 10</strong><span>Bangkit Academy</span></li>
           </ul>
         </div>
 
         <!-- ===== Experience (gaya tracklist) =====
              Satu <details> = satu baris. Klik baris untuk membuka detail. -->
-        <h3 class="subsection__title">Experience</h3>
+        <h3 class="subsection__title" data-i18n="exp.title">Experience</h3>
         <div class="tracklist">
           <div class="tracklist__head" aria-hidden="true">
-            <span>#</span><span>Project</span><span class="track__role">Role</span><span>Year</span><span></span>
+            <span>#</span><span data-i18n="head.project">Project</span><span class="track__role" data-i18n="head.role">Role</span><span data-i18n="head.year">Year</span><span></span>
           </div>
 
           <!-- 01 KATADATA: TOP 100 C-LEVEL INTELLIGENCE INDEX -->
@@ -326,16 +353,16 @@
                 </span>
               </span>
               <span class="track__role">Project Manager &amp; Coordinator</span>
-              <span class="track__year">2026–Now</span>
+              <span class="track__year" data-i18n="yr.now">2026–Now</span>
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Build a credible index ranking Indonesia's top 100 finance and economy executives, released jointly by Katadata and Sagara.</p></div>
-              <div><h4>Role</h4><p>Manage and coordinate the project between Sagara and Katadata, from scoping and methodology to the data pipeline, verification, and launch roadmap.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t1.goal">Build a credible index ranking Indonesia's top 100 finance and economy executives, released jointly by Katadata and Sagara.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="t1.role">Manage and coordinate the project between Sagara and Katadata, from scoping and methodology to the data pipeline, verification, and launch roadmap.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>Concept plan and four-phase roadmap for the index</li>
-                  <li>Transparent scoring framework across five assessment domains</li>
+                  <li data-i18n="t1.o1">Concept plan and four-phase roadmap for the index</li>
+                  <li data-i18n="t1.o2">Transparent scoring framework across five assessment domains</li>
                 </ul>
               </div>
             </div>
@@ -348,21 +375,21 @@
               <span class="track__main">
                 <img class="track__art" src="images/projects/fremantle.png" alt="" loading="lazy">
                 <span class="track__text">
-                  <span class="track__title">C-Level Intelligence Index: Content</span>
+                  <span class="track__title" data-i18n="t2.title">C-Level Intelligence Index: Content</span>
                   <span class="track__sub">PT Dunia Visitama Produksi (Fremantle)</span>
                 </span>
               </span>
               <span class="track__role">Project Manager &amp; Coordinator</span>
-              <span class="track__year">2026–Now</span>
+              <span class="track__year" data-i18n="yr.now">2026–Now</span>
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Turn the C-Level Intelligence Index rankings and executive profiles into engaging media content.</p></div>
-              <div><h4>Role</h4><p>Manage and coordinate content production between Sagara and Fremantle, aligning the index data with the content plan.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t2.goal">Turn the C-Level Intelligence Index rankings and executive profiles into engaging media content.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="t2.role">Manage and coordinate content production between Sagara and Fremantle, aligning the index data with the content plan.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>Content production plan built on the index data</li>
-                  <li>Data storytelling that brings the Top 100 to a wider audience</li>
+                  <li data-i18n="t2.o1">Content production plan built on the index data</li>
+                  <li data-i18n="t2.o2">Data storytelling that brings the Top 100 to a wider audience</li>
                 </ul>
               </div>
             </div>
@@ -375,7 +402,7 @@
               <span class="track__main">
                 <img class="track__art" src="images/projects/ceo-suite.jpg" alt="" loading="lazy">
                 <span class="track__text">
-                  <span class="track__title">CEO SUITE – Room Booking Application</span>
+                  <span class="track__title" data-i18n="t3.title">CEO SUITE – Room Booking Application</span>
                   <span class="track__sub">PT Cipta Eksekutip Otorita</span>
                 </span>
               </span>
@@ -384,12 +411,12 @@
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Increase the operational functions of CEO SUITE's core business: room booking.</p></div>
-              <div><h4>Role</h4><p>Led the project, prepared documentation, and tested the application against specific requirements.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t3.goal">Increase the operational functions of CEO SUITE's core business: room booking.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="d.role.lead">Led the project, prepared documentation, and tested the application against specific requirements.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>A fully functioning web and mobile application</li>
-                  <li>Increase in CEO SUITE's KPI and room bookings</li>
+                  <li data-i18n="t3.o1">A fully functioning web and mobile application</li>
+                  <li data-i18n="t3.o2">Increase in CEO SUITE's KPI and room bookings</li>
                 </ul>
               </div>
             </div>
@@ -402,7 +429,7 @@
               <span class="track__main">
                 <img class="track__art card__art--left" src="images/projects/sagara.png" alt="" loading="lazy">
                 <span class="track__text">
-                  <span class="track__title">Sagara Website Revamp</span>
+                  <span class="track__title" data-i18n="t4.title">Sagara Website Revamp</span>
                   <span class="track__sub">Sagara Technology</span>
                 </span>
               </span>
@@ -411,12 +438,12 @@
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Create an efficient, comprehensive, and stable revamped version of Sagara's website.</p></div>
-              <div><h4>Role</h4><p>Led the project, prepared documentation, and tested the application against specific requirements.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t4.goal">Create an efficient, comprehensive, and stable revamped version of Sagara's website.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="d.role.lead">Led the project, prepared documentation, and tested the application against specific requirements.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>Increased Sagara Technology's KPI</li>
-                  <li>Simpler, more effective delivery of Sagara's portfolio and information</li>
+                  <li data-i18n="t4.o1">Increased Sagara Technology's KPI</li>
+                  <li data-i18n="t4.o2">Simpler, more effective delivery of Sagara's portfolio and information</li>
                 </ul>
               </div>
             </div>
@@ -429,8 +456,8 @@
               <span class="track__main">
                 <img class="track__art" src="images/projects/amoure.png" alt="" loading="lazy">
                 <span class="track__text">
-                  <span class="track__title">Amoure – Online Retail Application</span>
-                  <span class="track__sub">Bangkit Academy · led by GoTo, Google &amp; Traveloka</span>
+                  <span class="track__title" data-i18n="t5.title">Amoure – Online Retail Application</span>
+                  <span class="track__sub" data-i18n="t5.sub">Bangkit Academy · led by GoTo, Google &amp; Traveloka</span>
                 </span>
               </span>
               <span class="track__role">Product Manager &amp; Mobile Developer</span>
@@ -438,12 +465,12 @@
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Develop an online clothing retail app that lowers costs for users and reduces fast-fashion pollution.</p></div>
-              <div><h4>Role</h4><p>Built the mobile app while leading the project and preparing its documentation.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t5.goal">Develop an online clothing retail app that lowers costs for users and reduces fast-fashion pollution.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="t5.role">Built the mobile app while leading the project and preparing its documentation.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>A fully functioning mobile app with an integrated AI system</li>
-                  <li>Top 10 best application, with a score of 84.95</li>
+                  <li data-i18n="t5.o1">A fully functioning mobile app with an integrated AI system</li>
+                  <li data-i18n="t5.o2">Top 10 best application, with a score of 84.95</li>
                 </ul>
               </div>
             </div>
@@ -456,7 +483,7 @@
               <span class="track__main">
                 <img class="track__art card__art--logo" src="images/projects/cirrhocheck.png" alt="" loading="lazy">
                 <span class="track__text">
-                  <span class="track__title">CirrhoCheck – Cirrhosis Prediction Calculator</span>
+                  <span class="track__title" data-i18n="t6.title">CirrhoCheck – Cirrhosis Prediction Calculator</span>
                   <span class="track__sub">Rumah Sakit Universitas Indonesia</span>
                 </span>
               </span>
@@ -465,12 +492,12 @@
               <span class="track__chev" aria-hidden="true"></span>
             </summary>
             <div class="track__detail">
-              <div><h4>Goal</h4><p>Create a calculator that estimates the likelihood of cirrhosis for patients showing symptoms.</p></div>
-              <div><h4>Role</h4><p>Acted as fullstack engineer and project manager, taking the product from 0% to 100% functionality.</p></div>
-              <div><h4>Outcome</h4>
+              <div><h4 data-i18n="d.goal">Goal</h4><p data-i18n="t6.goal">Create a calculator that estimates the likelihood of cirrhosis for patients showing symptoms.</p></div>
+              <div><h4 data-i18n="d.role">Role</h4><p data-i18n="t6.role">Acted as fullstack engineer and project manager, taking the product from 0% to 100% functionality.</p></div>
+              <div><h4 data-i18n="d.outcome">Outcome</h4>
                 <ul>
-                  <li>A fully functioning, responsive website with 100% of bug tests completed</li>
-                  <li>Made cirrhosis checks more efficient for RSUI's hospital staff, especially doctors</li>
+                  <li data-i18n="t6.o1">A fully functioning, responsive website with 100% of bug tests completed</li>
+                  <li data-i18n="t6.o2">Made cirrhosis checks more efficient for RSUI's hospital staff, especially doctors</li>
                 </ul>
               </div>
             </div>
@@ -478,34 +505,34 @@
         </div>
 
         <!-- ===== Skills Snapshot ===== -->
-        <h3 class="subsection__title">Skills Snapshot</h3>
+        <h3 class="subsection__title" data-i18n="skills.title">Skills Snapshot</h3>
         <div class="skills">
           <div class="skill">
-            <h4 class="skill__title">Project Planning</h4>
-            <p class="skill__desc">Scope definition, timelines, milestones</p>
+            <h4 class="skill__title" data-i18n="s1.title">Project Planning</h4>
+            <p class="skill__desc" data-i18n="s1.desc">Scope definition, timelines, milestones</p>
           </div>
           <div class="skill">
-            <h4 class="skill__title">Project Delivery</h4>
-            <p class="skill__desc">Organic traffic optimization, paid performance tracking</p>
+            <h4 class="skill__title" data-i18n="s2.title">Project Delivery</h4>
+            <p class="skill__desc" data-i18n="s2.desc">Organic traffic optimization, paid performance tracking</p>
           </div>
           <div class="skill">
-            <h4 class="skill__title">Stakeholder Communication</h4>
-            <p class="skill__desc">Team alignment, updates, cross-functional coordination</p>
+            <h4 class="skill__title" data-i18n="s3.title">Stakeholder Communication</h4>
+            <p class="skill__desc" data-i18n="s3.desc">Team alignment, updates, cross-functional coordination</p>
           </div>
           <div class="skill">
-            <h4 class="skill__title">Performance Tracking</h4>
-            <p class="skill__desc">KPIs, progress reports, project evaluation</p>
+            <h4 class="skill__title" data-i18n="s4.title">Performance Tracking</h4>
+            <p class="skill__desc" data-i18n="s4.desc">KPIs, progress reports, project evaluation</p>
           </div>
           <div class="skill">
-            <h4 class="skill__title">Documentation &amp; Tools</h4>
-            <p class="skill__desc">Project documentation, requirements, project tools</p>
+            <h4 class="skill__title" data-i18n="s5.title">Documentation &amp; Tools</h4>
+            <p class="skill__desc" data-i18n="s5.desc">Project documentation, requirements, project tools</p>
           </div>
         </div>
       </section>
 
       <section id="contact" class="section">
-        <h2 class="section__title">Let's Connect</h2>
-        <p class="section__subtitle">
+        <h2 class="section__title" data-i18n="contact.title">Let's Connect</h2>
+        <p class="section__subtitle" data-i18n="contact.sub">
           Open to product and project management opportunities, collaborations,
           or just a chat about building useful products.
         </p>
@@ -555,11 +582,11 @@
     <footer class="player">
       <div class="player__now">
         <div>
-          <p class="player__label">Sedang mengerjakan</p>
-          <p class="player__track">C-Level Intellgence Index</p>
+          <p class="player__label" data-i18n="player.label">Now working on</p>
+          <p class="player__track">C-Level Intelligence Index</p>
         </div>
       </div>
-      <a href="https://wa.me/6283808593325" class="btn btn--primary" target="_blank" rel="noopener">Hubungi Saya</a>
+      <a href="https://wa.me/6283808593325" class="btn btn--primary" target="_blank" rel="noopener" data-i18n="player.cta">Contact Me</a>
     </footer>
 
   </div>
