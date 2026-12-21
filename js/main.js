@@ -48,7 +48,7 @@ const ID = {
 
   /* About */
   "about.title": "Tentang Saya",
-  "about.lead": "Saya Project Manager berbasis data dengan pengalaman 1 tahun memimpin proyek yang mengubah ide menjadi solusi berdampak.",
+  "about.lead": "Saya Project Manager berbasis data dengan pengalaman 2 tahun memimpin proyek yang mengubah ide menjadi solusi berdampak.",
   "about.body": "Saya berfokus pada strategi produk, inovasi digital, dan solusi berbasis AI. Pendekatan saya menjembatani teknologi dan bisnis untuk mengubah ide menjadi produk yang benar-benar dapat digunakan orang.",
   "stat.years": "2 thn",
   "stat.exp": "Pengalaman",
