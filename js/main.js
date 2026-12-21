@@ -22,7 +22,11 @@ const ID = {
   "lib.4": "Manajemen Risiko &amp; Isu",
   "lib.5": "Koordinasi Tim &amp; Sumber Daya",
   "lib.6": "Penyelarasan Produk &amp; Bisnis",
+  "lib.7": "Bahasa Pemrograman",
+  "lib.8": "Framework &amp; Library",
+  "lib.9": "Tools &amp; Platform",
   "lib.meta": "Keahlian inti",
+  "lib.meta.tech": "Keahlian teknis",
 
   /* Hero */
   "hero.eyebrow": "Portofolio",
@@ -59,7 +63,6 @@ const ID = {
   "head.company": "Perusahaan",
   "head.role": "Peran",
   "head.period": "Periode",
-  "d.highlights": "Pencapaian",
   "d.projects": "Proyek",
   "yr.now": "2026–Sekarang",
   "d.goal": "Tujuan",
@@ -104,15 +107,10 @@ const ID = {
   "w1.loc": "Jakarta Pusat",
   "w1.role": "Product Manager",
   "w1.period": "Des 2025 – Sekarang",
-  "w1.b1": "Memimpin revamp website secara end-to-end dari discovery hingga 100% selesai, memperbaiki arsitektur informasi dan UX.",
-  "w1.b2": "Membawa CEO Suite Workspace hingga 100% serah terima ke klien, merilis versi web dan mobile bersama 5 engineer.",
-  "w1.b3": "Menjalankan Learning Management System dan Admin Dashboard Karang Taruna skala nasional bersama 2 engineer dalam 1 bulan.",
 
   "w2.loc": "Depok, Jawa Barat",
   "w2.role": "Asisten Dosen, Sistem Interaksi",
   "w2.period": "Feb 2025 – Jul 2025",
-  "w2.b1": "Membimbing 63 mahasiswa dalam 5 tim proyek melalui pengembangan UI yang terstruktur, dari wireframe hingga prototipe akhir.",
-  "w2.b2": "Mengadakan review mingguan untuk 5 tim proyek selama 21 minggu, membantu mahasiswa mengatasi hambatan dan menyelesaikan deliverable akhir.",
 
   /* Skills */
   "skills.title": "Ringkasan Keahlian",
@@ -126,6 +124,10 @@ const ID = {
   "s4.desc": "KPI, laporan progres, evaluasi proyek",
   "s5.title": "Dokumentasi &amp; Tools",
   "s5.desc": "Dokumentasi proyek, requirement, tools proyek",
+  "s6.title": "Produk &amp; Delivery",
+  "s7.title": "Bahasa Pemrograman",
+  "s8.title": "Framework &amp; Library",
+  "s9.title": "Tools &amp; Platform",
 
   /* Contact & player bar */
   "contact.title": "Mari Terhubung",
